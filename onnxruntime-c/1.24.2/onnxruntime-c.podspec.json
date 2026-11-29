@@ -1,0 +1,20 @@
+{
+  "name": "onnxruntime-c",
+  "version": "1.24.2",
+  "summary": "ONNX Runtime C/C++ library, from the IMG.LY CDN.",
+  "homepage": "https://github.com/imgly/IMGLYONNXRuntime-swift",
+  "license": "MIT",
+  "authors": {
+    "ONNX Runtime": "onnxruntime@microsoft.com"
+  },
+  "source": {
+    "http": "https://cdn.img.ly/packages/imgly/onnxruntime/1.24.2/onnxruntime.xcframework.zip",
+    "sha256": "03f4cb6719fa308b4e521cbcf6ba4ae1bc7d52bda4f46d1cf707b0ef2a0aac9e"
+  },
+  "platforms": {
+    "ios": "15.1"
+  },
+  "vendored_frameworks": "onnxruntime.xcframework",
+  "weak_frameworks": "CoreML",
+  "libraries": "c++"
+}

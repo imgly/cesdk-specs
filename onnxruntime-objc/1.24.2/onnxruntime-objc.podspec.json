@@ -1,0 +1,37 @@
+{
+  "name": "onnxruntime-objc",
+  "version": "1.24.2",
+  "summary": "ONNX Runtime Objective-C API, from the IMGLYONNXRuntime sources.",
+  "homepage": "https://github.com/imgly/IMGLYONNXRuntime-swift",
+  "license": {
+    "type": "MIT",
+    "file": "LICENSE.md"
+  },
+  "authors": {
+    "ONNX Runtime": "onnxruntime@microsoft.com"
+  },
+  "source": {
+    "git": "https://github.com/imgly/IMGLYONNXRuntime-swift.git",
+    "tag": "1.0.0"
+  },
+  "platforms": {
+    "ios": "15.1"
+  },
+  "static_framework": true,
+  "requires_arc": true,
+  "source_files": "Sources/OnnxRuntimeBindings/**/*.{h,mm}",
+  "public_header_files": "Sources/OnnxRuntimeBindings/include/*.h",
+  "compiler_flags": [
+    "-std=c++17",
+    "-fobjc-arc-exceptions",
+    "-DSPM_BUILD"
+  ],
+  "pod_target_xcconfig": {
+    "OTHER_CPLUSPLUSFLAGS": "-fvisibility=hidden -fvisibility-inlines-hidden"
+  },
+  "dependencies": {
+    "onnxruntime-c": [
+      "1.24.2"
+    ]
+  }
+}
