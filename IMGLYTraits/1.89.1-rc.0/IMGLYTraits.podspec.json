@@ -1,0 +1,378 @@
+{
+  "name": "IMGLYTraits",
+  "version": "1.89.1-rc.0",
+  "license": {
+    "type": "Commercial",
+    "file": "LICENSE.md"
+  },
+  "summary": "The optional image formats of IMGLYEngine. Each format and direction is a subspec; leave one out to drop its code.",
+  "homepage": "https://img.ly",
+  "authors": {
+    "IMG.LY GmbH": "contact@img.ly"
+  },
+  "documentation_url": "https://img.ly/docs/cesdk/ios/",
+  "platforms": {
+    "ios": "14.0",
+    "osx": "12.0"
+  },
+  "swift_versions": "6.3.1",
+  "cocoapods_version": ">= 1.11.2",
+  "source": {
+    "http": "https://cdn.img.ly/packages/imgly/cesdk-swift/1.89.1-rc.0/IMGLYTraits-v1.89.1-rc.0.zip"
+  },
+  "default_subspecs": [
+    "image_tga_decode",
+    "image_ico_decode",
+    "image_qoi_decode",
+    "image_qoi_encode",
+    "image_netpbm_decode",
+    "image_netpbm_encode",
+    "image_dib_decode",
+    "image_dib_encode",
+    "image_tiff_decode",
+    "image_tiff_encode",
+    "image_raw_decode",
+    "image_exr_decode",
+    "image_exr_encode",
+    "image_radiance_decode",
+    "image_pfm_decode",
+    "image_jxl_decode",
+    "image_jxl_encode",
+    "image_avif_encode"
+  ],
+  "subspecs": [
+    {
+      "name": "Core",
+      "dependencies": {
+        "IMGLYEngine": [
+          "1.89.1-rc.0"
+        ]
+      },
+      "public_header_files": "IMGLYTraits/include/**/*.h",
+      "private_header_files": "IMGLYTraits/private/**/*.h",
+      "source_files": [
+        "IMGLYTraits/include/**/*.h",
+        "IMGLYTraits/private/**/*.h"
+      ],
+      "pod_target_xcconfig": {
+        "HEADER_SEARCH_PATHS": "$(inherited) \"$(PODS_TARGET_SRCROOT)/IMGLYTraits/private\"",
+        "DEAD_CODE_STRIPPING": "YES",
+        "OTHER_LDFLAGS": "$(inherited) -Wl,-exported_symbol,_imgly_add_*"
+      },
+      "vendored_frameworks": "IMGLYTraitsRust.xcframework",
+      "libraries": "c++"
+    },
+    {
+      "name": "image_tga_decode",
+      "dependencies": {
+        "IMGLYTraits/Core": []
+      },
+      "source_files": "IMGLYTraits/Sources/image_tga_decode.c",
+      "compiler_flags": "-DIMGLY_TRAIT_IMAGE_TGA_DECODE=1",
+      "user_target_xcconfig": {
+        "OTHER_LDFLAGS": "$(inherited) -Wl,-u,_imgly_add_image_tga_decode"
+      }
+    },
+    {
+      "name": "image_ico_decode",
+      "dependencies": {
+        "IMGLYTraits/Core": []
+      },
+      "source_files": "IMGLYTraits/Sources/image_ico_decode.c",
+      "compiler_flags": "-DIMGLY_TRAIT_IMAGE_ICO_DECODE=1",
+      "user_target_xcconfig": {
+        "OTHER_LDFLAGS": "$(inherited) -Wl,-u,_imgly_add_image_ico_decode"
+      }
+    },
+    {
+      "name": "image_qoi_decode",
+      "dependencies": {
+        "IMGLYTraits/Core": []
+      },
+      "source_files": "IMGLYTraits/Sources/image_qoi_decode.c",
+      "compiler_flags": "-DIMGLY_TRAIT_IMAGE_QOI_DECODE=1",
+      "user_target_xcconfig": {
+        "OTHER_LDFLAGS": "$(inherited) -Wl,-u,_imgly_add_image_qoi_decode"
+      }
+    },
+    {
+      "name": "image_qoi_encode",
+      "dependencies": {
+        "IMGLYTraits/Core": []
+      },
+      "source_files": "IMGLYTraits/Sources/image_qoi_encode.c",
+      "compiler_flags": "-DIMGLY_TRAIT_IMAGE_QOI_ENCODE=1",
+      "user_target_xcconfig": {
+        "OTHER_LDFLAGS": "$(inherited) -Wl,-u,_imgly_add_image_qoi_encode"
+      }
+    },
+    {
+      "name": "image_netpbm_decode",
+      "dependencies": {
+        "IMGLYTraits/Core": []
+      },
+      "source_files": "IMGLYTraits/Sources/image_netpbm_decode.c",
+      "compiler_flags": "-DIMGLY_TRAIT_IMAGE_NETPBM_DECODE=1",
+      "user_target_xcconfig": {
+        "OTHER_LDFLAGS": "$(inherited) -Wl,-u,_imgly_add_image_netpbm_decode"
+      }
+    },
+    {
+      "name": "image_netpbm_encode",
+      "dependencies": {
+        "IMGLYTraits/Core": []
+      },
+      "source_files": "IMGLYTraits/Sources/image_netpbm_encode.c",
+      "compiler_flags": "-DIMGLY_TRAIT_IMAGE_NETPBM_ENCODE=1",
+      "user_target_xcconfig": {
+        "OTHER_LDFLAGS": "$(inherited) -Wl,-u,_imgly_add_image_netpbm_encode"
+      }
+    },
+    {
+      "name": "image_dib_decode",
+      "dependencies": {
+        "IMGLYTraits/Core": []
+      },
+      "source_files": "IMGLYTraits/Sources/image_dib_decode.c",
+      "compiler_flags": "-DIMGLY_TRAIT_IMAGE_DIB_DECODE=1",
+      "user_target_xcconfig": {
+        "OTHER_LDFLAGS": "$(inherited) -Wl,-u,_imgly_add_image_dib_decode"
+      }
+    },
+    {
+      "name": "image_dib_encode",
+      "dependencies": {
+        "IMGLYTraits/Core": []
+      },
+      "source_files": "IMGLYTraits/Sources/image_dib_encode.c",
+      "compiler_flags": "-DIMGLY_TRAIT_IMAGE_DIB_ENCODE=1",
+      "user_target_xcconfig": {
+        "OTHER_LDFLAGS": "$(inherited) -Wl,-u,_imgly_add_image_dib_encode"
+      }
+    },
+    {
+      "name": "image_tiff_decode",
+      "dependencies": {
+        "IMGLYTraits/Core": []
+      },
+      "source_files": "IMGLYTraits/Sources/image_tiff_decode.c",
+      "compiler_flags": "-DIMGLY_TRAIT_IMAGE_TIFF_DECODE=1",
+      "user_target_xcconfig": {
+        "OTHER_LDFLAGS": "$(inherited) -Wl,-u,_imgly_add_image_tiff_decode"
+      }
+    },
+    {
+      "name": "image_tiff_encode",
+      "dependencies": {
+        "IMGLYTraits/Core": []
+      },
+      "source_files": "IMGLYTraits/Sources/image_tiff_encode.c",
+      "compiler_flags": "-DIMGLY_TRAIT_IMAGE_TIFF_ENCODE=1",
+      "user_target_xcconfig": {
+        "OTHER_LDFLAGS": "$(inherited) -Wl,-u,_imgly_add_image_tiff_encode"
+      }
+    },
+    {
+      "name": "image_raw_decode",
+      "dependencies": {
+        "IMGLYTraits/Core": []
+      },
+      "source_files": "IMGLYTraits/Sources/image_raw_decode.c",
+      "compiler_flags": "-DIMGLY_TRAIT_IMAGE_RAW_DECODE=1",
+      "user_target_xcconfig": {
+        "OTHER_LDFLAGS": "$(inherited) -Wl,-u,_imgly_add_image_raw_decode"
+      }
+    },
+    {
+      "name": "image_exr_decode",
+      "dependencies": {
+        "IMGLYTraits/Core": []
+      },
+      "source_files": "IMGLYTraits/Sources/image_exr_decode.c",
+      "compiler_flags": "-DIMGLY_TRAIT_IMAGE_EXR_DECODE=1",
+      "user_target_xcconfig": {
+        "OTHER_LDFLAGS": "$(inherited) -Wl,-u,_imgly_add_image_exr_decode"
+      }
+    },
+    {
+      "name": "image_exr_encode",
+      "dependencies": {
+        "IMGLYTraits/Core": []
+      },
+      "source_files": "IMGLYTraits/Sources/image_exr_encode.c",
+      "compiler_flags": "-DIMGLY_TRAIT_IMAGE_EXR_ENCODE=1",
+      "user_target_xcconfig": {
+        "OTHER_LDFLAGS": "$(inherited) -Wl,-u,_imgly_add_image_exr_encode"
+      }
+    },
+    {
+      "name": "image_radiance_decode",
+      "dependencies": {
+        "IMGLYTraits/Core": []
+      },
+      "source_files": "IMGLYTraits/Sources/image_radiance_decode.c",
+      "compiler_flags": "-DIMGLY_TRAIT_IMAGE_RADIANCE_DECODE=1",
+      "user_target_xcconfig": {
+        "OTHER_LDFLAGS": "$(inherited) -Wl,-u,_imgly_add_image_radiance_decode"
+      }
+    },
+    {
+      "name": "image_pfm_decode",
+      "dependencies": {
+        "IMGLYTraits/Core": []
+      },
+      "source_files": "IMGLYTraits/Sources/image_pfm_decode.c",
+      "compiler_flags": "-DIMGLY_TRAIT_IMAGE_PFM_DECODE=1",
+      "user_target_xcconfig": {
+        "OTHER_LDFLAGS": "$(inherited) -Wl,-u,_imgly_add_image_pfm_decode"
+      }
+    },
+    {
+      "name": "image_jxl_decode",
+      "dependencies": {
+        "IMGLYTraits/Core": []
+      },
+      "source_files": "IMGLYTraits/Sources/image_jxl_decode.c",
+      "compiler_flags": "-DIMGLY_TRAIT_IMAGE_JXL_DECODE=1",
+      "user_target_xcconfig": {
+        "OTHER_LDFLAGS": "$(inherited) -Wl,-u,_imgly_add_image_jxl_decode"
+      }
+    },
+    {
+      "name": "image_jxl_encode",
+      "dependencies": {
+        "IMGLYTraits/Core": []
+      },
+      "source_files": "IMGLYTraits/Sources/image_jxl_encode.c",
+      "compiler_flags": "-DIMGLY_TRAIT_IMAGE_JXL_ENCODE=1",
+      "user_target_xcconfig": {
+        "OTHER_LDFLAGS": "$(inherited) -Wl,-u,_imgly_add_image_jxl_encode"
+      }
+    },
+    {
+      "name": "image_avif_encode",
+      "dependencies": {
+        "IMGLYTraits/Core": []
+      },
+      "source_files": "IMGLYTraits/Sources/image_avif_encode.c",
+      "compiler_flags": "-DIMGLY_TRAIT_IMAGE_AVIF_ENCODE=1",
+      "user_target_xcconfig": {
+        "OTHER_LDFLAGS": "$(inherited) -Wl,-u,_imgly_add_image_avif_encode"
+      }
+    },
+    {
+      "name": "image_heic_decode",
+      "dependencies": {
+        "IMGLYTraits/Core": []
+      }
+    },
+    {
+      "name": "image_tga",
+      "dependencies": {
+        "IMGLYTraits/image_tga_decode": []
+      }
+    },
+    {
+      "name": "image_ico",
+      "dependencies": {
+        "IMGLYTraits/image_ico_decode": []
+      }
+    },
+    {
+      "name": "image_qoi",
+      "dependencies": {
+        "IMGLYTraits/image_qoi_decode": [],
+        "IMGLYTraits/image_qoi_encode": []
+      }
+    },
+    {
+      "name": "image_netpbm",
+      "dependencies": {
+        "IMGLYTraits/image_netpbm_decode": [],
+        "IMGLYTraits/image_netpbm_encode": []
+      }
+    },
+    {
+      "name": "image_dib",
+      "dependencies": {
+        "IMGLYTraits/image_dib_decode": [],
+        "IMGLYTraits/image_dib_encode": []
+      }
+    },
+    {
+      "name": "image_tiff",
+      "dependencies": {
+        "IMGLYTraits/image_tiff_decode": [],
+        "IMGLYTraits/image_tiff_encode": []
+      }
+    },
+    {
+      "name": "image_raw",
+      "dependencies": {
+        "IMGLYTraits/image_raw_decode": []
+      }
+    },
+    {
+      "name": "image_exr",
+      "dependencies": {
+        "IMGLYTraits/image_exr_decode": [],
+        "IMGLYTraits/image_exr_encode": []
+      }
+    },
+    {
+      "name": "image_radiance",
+      "dependencies": {
+        "IMGLYTraits/image_radiance_decode": []
+      }
+    },
+    {
+      "name": "image_pfm",
+      "dependencies": {
+        "IMGLYTraits/image_pfm_decode": []
+      }
+    },
+    {
+      "name": "image_heic",
+      "dependencies": {
+        "IMGLYTraits/image_heic_decode": []
+      }
+    },
+    {
+      "name": "image_jxl",
+      "dependencies": {
+        "IMGLYTraits/image_jxl_decode": [],
+        "IMGLYTraits/image_jxl_encode": []
+      }
+    },
+    {
+      "name": "image_avif",
+      "dependencies": {
+        "IMGLYTraits/image_avif_encode": []
+      }
+    },
+    {
+      "name": "image",
+      "dependencies": {
+        "IMGLYTraits/image_tga_decode": [],
+        "IMGLYTraits/image_ico_decode": [],
+        "IMGLYTraits/image_qoi_decode": [],
+        "IMGLYTraits/image_qoi_encode": [],
+        "IMGLYTraits/image_netpbm_decode": [],
+        "IMGLYTraits/image_netpbm_encode": [],
+        "IMGLYTraits/image_dib_decode": [],
+        "IMGLYTraits/image_dib_encode": [],
+        "IMGLYTraits/image_tiff_decode": [],
+        "IMGLYTraits/image_tiff_encode": [],
+        "IMGLYTraits/image_raw_decode": [],
+        "IMGLYTraits/image_exr_decode": [],
+        "IMGLYTraits/image_exr_encode": [],
+        "IMGLYTraits/image_radiance_decode": [],
+        "IMGLYTraits/image_pfm_decode": [],
+        "IMGLYTraits/image_jxl_decode": [],
+        "IMGLYTraits/image_jxl_encode": [],
+        "IMGLYTraits/image_avif_encode": []
+      }
+    }
+  ],
+  "swift_version": "6.3.1"
+}
